@@ -1,0 +1,62 @@
+{
+  "name": "wardrowbe",
+  "version": "1.2.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Local-first digital wardrobe, outfit lookbook, capsule packing, and cost-per-wear tracker with an on-demand Nimi AI Stylist.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nimiplatform/wardrowbe.git"
+  },
+  "author": "Anish S. and Wardrowbe contributors; Nimi adaptation contributors",
+  "bugs": {
+    "url": "https://github.com/nimiplatform/wardrowbe/issues"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24.24.0 <25.0.0",
+    "pnpm": ">=10.34.9"
+  },
+  "scripts": {
+    "dev:renderer": "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4435 --strictPort",
+    "dev:web-renderer": "node node_modules/vite/bin/vite.js",
+    "build": "vite build",
+    "build:web": "vite build --outDir dist-web",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:app": "vitest run",
+    "init": "nimi-app init --adopt",
+    "sync": "nimi-app sync",
+    "check": "nimi-app check",
+    "dev": "nimi-app dev --shell electron",
+    "dev:shell": "nimi-app dev",
+    "pack": "nimi-app pack"
+  },
+  "dependencies": {
+    "@nimiplatform/app-shell": "^0.26.0",
+    "@nimiplatform/sdk": "^0.26.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@nimiplatform/app-tools": "^0.17.0",
+    "@nimiplatform/nimi-coding": "^0.7.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

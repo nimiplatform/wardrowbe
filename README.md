@@ -1,3 +1,5 @@
+> **Nimi App Adaptation**: Adapted for Nimi (`managed-web` + `web`, local-first wardrobe workspace with on-demand Nimi Runtime AI Stylist) from upstream [`Anyesh/wardrowbe`](https://github.com/Anyesh/wardrowbe) (MIT) at baseline commit `dd2712d5a8f1e43b09e9d754d82381e7bb3b5e71`. See [NIMI_APP.md](NIMI_APP.md) for the Nimi user guide.
+
 <p align="center">
   <img src="./frontend/public/logo.svg" alt="wardrowbe" width="120" height="120">
 </p>

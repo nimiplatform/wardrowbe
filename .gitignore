@@ -7,7 +7,13 @@ venv/
 
 # Build outputs
 .next/
+**/.vite/
 dist/
+dist-web/
+dist-electron/
+dist-electron-package/
+dist-mobile/
+.nimi/local/
 build/
 *.egg-info/
 *.tsbuildinfo

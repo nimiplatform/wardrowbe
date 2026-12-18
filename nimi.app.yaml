@@ -1,0 +1,52 @@
+schema_version: 2
+app_id: io.github.nimiplatform.wardrowbe
+profile: standalone
+manifest_role: submitted-input
+carriers:
+  - managed-web
+  - web
+public_slug: wardrowbe
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Wardrowbe
+    summary: Local-first digital wardrobe, outfit lookbook, capsule packing, wear calendar, and cost-per-wear tracker with an on-demand Nimi AI Stylist.
+  zh:
+    display_name: Wardrowbe 智能衣橱
+    summary: 本地优先的数字衣橱、穿搭造型册、旅行胶囊清单、穿着日历与单次穿着成本（CPW）追踪器，内置按需 Nimi AI 穿搭顾问。
+app_access:
+  - runtime.consume
+ai_slots:
+  - slot_id: stylist
+    capability_contract: text.generate
+    label: AI Wardrobe Stylist
+    description: Builds weather- and occasion-matched outfits from your wardrobe items, packs minimal mix-and-match travel capsules, and audits high cost-per-wear pieces.
+    required: true
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+metadata:
+  icon: assets/icon.png
+  author: Anish S. and Wardrowbe contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/wardrowbe
+  support_url: https://github.com/nimiplatform/wardrowbe/issues
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4435
+  web:
+    command: pnpm run dev:web-renderer
+    local_port: 4435

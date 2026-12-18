@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --wb-bg: #faf9f6;
+    --wb-surface: #ffffff;
+    --wb-surface-alt: #f3f1ec;
+    --wb-border: #e5e2da;
+    --wb-ink: #18181b;
+    --wb-muted: #6b6860;
+    --wb-accent: #18181b;
+    --wb-accent-fg: #faf9f6;
+    --wb-warm: #a36a3c;
+  }
+
+  .dark {
+    --wb-bg: #111110;
+    --wb-surface: #191918;
+    --wb-surface-alt: #222220;
+    --wb-border: #2c2b28;
+    --wb-ink: #f4f3ef;
+    --wb-muted: #9e9b93;
+    --wb-accent: #f4f3ef;
+    --wb-accent-fg: #111110;
+    --wb-warm: #d49b6a;
+  }
+
+  * {
+    border-color: var(--wb-border);
+  }
+
+  html,
+  body {
+    background-color: var(--wb-bg);
+    color: var(--wb-ink);
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      "PingFang SC",
+      "Microsoft YaHei",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.wb-surface {
+  background-color: var(--wb-surface);
+  border-color: var(--wb-border);
+}
+
+.wb-surface-alt {
+  background-color: var(--wb-surface-alt);
+}
+
+.wb-muted {
+  color: var(--wb-muted);
+}
+
+.wb-btn-primary {
+  background-color: var(--wb-accent);
+  color: var(--wb-accent-fg);
+}
+
+.wb-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.wb-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.wb-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--wb-muted) 35%, transparent);
+  border-radius: 9999px;
+}
