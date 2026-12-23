@@ -13,6 +13,7 @@ dist-web/
 dist-electron/
 dist-electron-package/
 dist-mobile/
+*.nimiapp
 .nimi/local/
 build/
 *.egg-info/

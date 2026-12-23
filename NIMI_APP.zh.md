@@ -1,32 +1,24 @@
-# Wardrowbe 智能衣橱
+# Wardrowbe — 原生自托管衣橱伴侣
 
-整理你的数字衣橱、记录每日穿着与洗涤周期、规划穿搭造型册和旅行胶囊清单，并追踪每件单品的单次穿着成本（CPW）——所有核心功能均可在本地离线运行，并按需接入 Nimi Runtime 驱动的 **AI 穿搭顾问**。
+直接连接你自托管的 **Wardrowbe** FastAPI 服务器（`/api/v1/*`），实时浏览衣橱单品、品类、搭配造型与穿着统计，显式确认记录真实穿着/洗涤与新建搭配造型，并按需调用 **AI 穿搭规划助手**。
 
-## 快速开始
+## 当前支持能力
 
-打开 Wardrowbe 即可直接体验内置的精选示范衣橱，无需登录或部署后端服务。
+- **Wardrowbe REST API v1 安全连接**：输入自托管服务器地址与 Bearer 访问令牌（若服务端开启 `DEV_MODE`，也可通过 `/api/v1/auth/sync` 换取令牌）。Electron 主进程代理通过 `GET /api/v1/auth/session` 验证身份，并仅向白名单源注入 `Authorization: Bearer`。
+- **浏览真实单品、品类、造型与统计**：实时查询 `/api/v1/items`、`/api/v1/items/types`、`/api/v1/outfits`、`/api/v1/analytics` 与 `/api/v1/weather/current`，启动默认未连接，绝不生成虚假示例衣物。
+- **真实服务端穿着、洗涤与造型记录**：通过主进程代理强制的显式用户确认，写入单品穿着（`/wear`）、洗涤（`/wash`）、今日穿着造型（`/wear-today`）及新建 Studio 造型（`/outfits/studio`）。
+- **按需 AI 穿搭规划助手**：调用 Nimi `stylist` 槽位结合实时衣橱单品、天气与统计生成穿搭与胶囊清单建议，严格仅提供建议，不自动修改服务端数据。
 
-1. 在任意单品卡片上点击 **+1 Wear（记穿一次）**，或点击 **Add Garment（添加单品）** 录入自己的衣物，即可实时更新穿着次数、洗涤提醒与单次穿着成本（CPW）。
-2. 在 **Wardrobe（衣橱）**、**Lookbook（造型册）**、**Wear Log（穿着日历）** 与 **Analytics（成本分析）** 视图间切换，管理搭配方案、按日历记录穿搭，并找出闲置率最高的单品。
-3. 点击顶部栏的 **AI Stylist（AI 穿搭顾问）**，输入天气或场合（例如 *"Rainy 14°C client coffee meeting"*），即可从你的真实衣橱中生成每日穿搭、精简旅行胶囊清单或高 CPW 闲置单品改造建议，并一键保存到造型册。
+## 轻量化伴侣范围与完整服务端区别
 
-## 配置与 AI 能力
+- 本应用是**原生桌面 REST API v1 伴侣**，不包含内置的 PostgreSQL、Redis、arq 队列或 `rembg` 抠图服务端。衣物照片上传抠图、自动视觉打标、OIDC/ForwardAuth 管理等能力仍由你的 Wardrowbe 服务器提供。
 
-- **本地衣橱功能**（单品建档、本地照片上传、穿着与洗涤记录、日历追踪、CPW 统计、JSON 导入导出）无需登录即可离线使用。
-- **AI 穿搭顾问**按需调用 Nimi Runtime 的 `stylist`（`text.generate`）模型槽位。若尚未连接 Nimi 或未配置模型，点击生成按钮时将自动打开 Nimi Center 引导你完成连接与选模。
+## 凭据与隐私保护
 
-## 数据与隐私
+- Bearer 令牌通过 Electron `safeStorage` 加密存储（`wardrowbe-companion/connection.json`，原子 `0600` 写入），从不明文落盘。
+- 在断开连接、退出 Nimi、撤销授权（`snapshot.revoked`）或切换账号（`view.viewKey` 变更）时，立即中止请求与 AI 流并清除活跃凭据与内存数据。
 
-- 衣橱单品、造型册、旅行胶囊与穿着日志均保存在本机浏览器存储（`localStorage`）中；可选上传的本地衣物照片保存在本机 `IndexedDB` 中，不依赖外部图床。
-- 可通过顶部栏的 **Export / Import** 将完整衣橱数据导出或导入为便携的 JSON 备份文件。
-- 仅当你主动发起 AI 穿搭请求时，应用才会将衣橱单品的文本摘要（名称、品类、颜色、材质、季节、正式度与穿着/CPW 数据，不包含原始照片）发送至你在 Nimi Runtime 中为 `stylist` 槽位配置的模型。
+## 限制与帮助
 
-## 使用限制
-
-- 衣橱数据存储在当前设备与浏览器配置中，跨设备迁移请使用 JSON 导出/导入备份。
-- 上游 Docker 自托管版本中的服务端抠图队列、定时通知推送与多成员家庭账号功能未包含在本轻量本地版中。
-
-## 帮助与上游项目
-
-- 问题反馈与建议：https://github.com/nimiplatform/wardrowbe/issues
-- 基于 MIT 协议开源项目 Wardrowbe 适配：https://github.com/Anyesh/wardrowbe
+- 伴侣代理默认阻止破坏性 `DELETE` 操作，请在 Wardrowbe Web 端执行永久删除。
+- 基于 [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe)（MIT 许可）适配。反馈请前往 [nimiplatform/wardrowbe](https://github.com/nimiplatform/wardrowbe/issues)。

@@ -1,32 +1,30 @@
-# Wardrowbe
+# Wardrowbe — Native Self-Hosted Wardrobe Companion
 
-Organize your digital closet, track wears and laundry cycles, plan outfits and travel capsules, and measure cost-per-wear (CPW) — completely offline in your browser, with an on-demand **AI Stylist** powered by your Nimi Runtime.
+Connect directly to your real self-hosted **Wardrowbe** FastAPI server over its official **`/api/v1/*`** REST API to browse wardrobe items, garment types, saved outfits, pairings, and wear analytics, log real garment wears, washes, and studio outfits with server persistence, and consult the on-demand **AI Outfit Planner**.
 
-## First Step
+## What you can do today
 
-Open Wardrowbe to browse the curated starter wardrobe immediately — no account or server setup is required.
+- **Authenticated Wardrowbe FastAPI Connection**: Connect with your self-hosted Wardrowbe server URL and Bearer access token (or request a development session token when your server enables `DEV_MODE` via `/api/v1/auth/config` + `POST /api/v1/auth/sync`). The Electron main-process proxy verifies connectivity against `GET /api/v1/auth/session` and injects `Authorization: Bearer <token>` strictly for your allowlisted origin.
+- **Browse Live Wardrobe Items, Categories, Outfits & Analytics**: Query `/api/v1/items`, `/api/v1/items/types`, `/api/v1/items/colors`, `/api/v1/outfits`, `/api/v1/pairings`, `/api/v1/analytics`, and `/api/v1/weather/current` directly from your Wardrowbe server with zero local mock seeding.
+- **Log Real Wears, Washes & Studio Outfits**: Log individual garment wears (`POST /api/v1/items/{id}/wear`), log washes (`POST /api/v1/items/{id}/wash`), mark saved outfits worn today (`POST /api/v1/outfits/{id}/wear-today`), or compose and save new studio outfits (`POST /api/v1/outfits/studio`) through explicit confirmation enforced by the main-process proxy.
+- **Advisory AI Outfit Planner**: Use Nimi's `stylist` text slot on demand to plan weather- and occasion-matched outfits, capsule travel lists, or under-worn garment pairings grounded in live Wardrowbe closet data. The assistant is strictly advisory and never mutates your server records automatically.
 
-1. Click **+1 Wear** on any garment card (or add your own garment with **Add Garment**) to update wear counts, laundry reminders, and Cost-Per-Wear analytics right away.
-2. Switch between **Wardrobe**, **Lookbook**, **Wear Log**, and **Analytics** to inspect saved outfits, log what you wore on any calendar day, and spot high cost-per-wear pieces.
-3. Click **AI Stylist** in the top bar to build an outfit for a specific weather or occasion (for example, *"Rainy 14°C client coffee meeting"*), assemble a carry-on trip capsule, or audit underutilized items — then save the generated look directly into your Lookbook in one click.
+## Companion scope vs. full upstream server
 
-## Setup & AI Configuration
+- This Nimi app is a **lightweight native REST API v1 companion**, not a bundled PostgreSQL, Redis, arq worker, or `rembg` image-segmentation server. Garment photo uploads with background removal, automatic vision tagging, OIDC/ForwardAuth administration, and push notifications remain hosted on your self-hosted Wardrowbe Docker/Kubernetes instance.
+- Startup is strictly disconnected — zero synthetic starter garments or outfits are generated locally.
 
-- **Offline closet features** (cataloging garments, uploading local photos, tracking wears, logging calendar entries, managing wash intervals, computing CPW, and exporting/importing JSON backups) work immediately with no sign-in.
-- **AI Stylist** uses your Nimi Runtime `stylist` (`text.generate`) model slot on demand. If you are not connected to Nimi or have not chosen a model yet, clicking **Style Outfit**, **Build Capsule**, or **Audit Closet** opens Nimi Center so you can connect and pick a local or cloud text model.
+## Setup and sign-in
 
-## Data & Privacy
+- No Nimi sign-in is required to connect to your self-hosted Wardrowbe server and log wears or outfits.
+- Connecting to Nimi PC is requested only on demand when invoking the **AI Outfit Planner** (`stylist` text slot).
 
-- Your wardrobe catalog, saved outfits, travel capsules, and wear logs stay locally in your browser storage (`localStorage`), and any optional garment photos you upload stay locally in your browser (`IndexedDB`).
-- Use **Export / Import** in the header to back up or move your wardrobe as a portable JSON file.
-- When you run an AI Stylist request, Wardrowbe sends a compact text summary of your current wardrobe items (names, types, colors, materials, seasons, formality, and wear/CPW counts — never raw photos) to the model configured in your `stylist` slot via Nimi Runtime.
+## Data, credentials, and privacy
 
-## Limitations
+- **Token Protection**: Your Wardrowbe Bearer access token is encrypted with Electron `safeStorage` inside the Nimi Host profile (`wardrowbe-companion/connection.json`, atomic `0600` writes) and injected solely by the origin-allowlisted main-process proxy. When OS encryption is unavailable, the token stays in session-only memory and is never written in plaintext.
+- **Revocation & Session Isolation**: Wardrobe items, outfits, and analytics stay in memory rather than unencrypted browser `localStorage` or `IndexedDB`. On disconnect, Nimi sign-out, access revocation (`snapshot.revoked`), or account switch (`view.viewKey` change), in-flight requests and AI streams abort immediately and active credentials and remote data are cleared.
 
-- Wardrobe data is stored per browser/device profile unless you export and import a JSON backup manually.
-- Automatic background removal, server-side push notifications, and multi-user household accounts from the upstream self-hosted Docker edition are not included in this local-first carrier.
+## Limits and help
 
-## Help & Upstream Project
-
-- Report issues or request improvements: https://github.com/nimiplatform/wardrowbe/issues
-- Adapted from the MIT-licensed upstream Wardrowbe project: https://github.com/Anyesh/wardrowbe
+- Destructive deletions (`DELETE`) are blocked by the companion proxy by default; delete garments or outfits permanently in your Wardrowbe web UI.
+- Adapted under the MIT License from [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe). Report Nimi companion issues at [nimiplatform/wardrowbe](https://github.com/nimiplatform/wardrowbe/issues).

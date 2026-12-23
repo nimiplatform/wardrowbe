@@ -1,11 +1,10 @@
-/// <reference types="vite/client" />
 import type {
   NimiModelPillIntrinsicProps,
   NimiShellIntrinsicProps,
 } from '@nimiplatform/app-shell';
+import type { WardrowbeHostBridge } from './wardrobe/types';
 
 declare module 'react' {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
       'nimi-shell': NimiShellIntrinsicProps;
@@ -13,3 +12,11 @@ declare module 'react' {
     }
   }
 }
+
+declare global {
+  interface Window {
+    wardrowbeNimiHost?: WardrowbeHostBridge;
+  }
+}
+
+export {};
