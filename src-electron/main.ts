@@ -98,7 +98,7 @@ const chromeHost = createNimiElectronAppChromeHost({
       Menu.buildFromTemplate(template as Electron.MenuItemConstructorOptions[]),
     setApplicationMenu: (menu) => Menu.setApplicationMenu(menu as Electron.Menu | null),
   },
-  metadata: { name: 'Wardrowbe', version: '1.2.0' },
+  metadata: { name: 'Wardrowbe', version: '1.2.1' },
   titleBarStyle: 'native',
 });
 
