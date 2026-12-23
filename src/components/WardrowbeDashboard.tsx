@@ -56,7 +56,7 @@ export function WardrowbeDashboard({
   const [studioOpen, setStudioOpen] = useState(false);
   const [selectedItemIds, setSelectedItemIds] = useState<string[]>([]);
   const [outfitOccasion, setOutfitOccasion] = useState<string>('casual');
-  const [markWornNow, setMarkWornNow] = useState(true);
+  const [markWornNow, setMarkWornNow] = useState(false);
   const [studioConfirmed, setStudioConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [mutationError, setMutationError] = useState<string | null>(null);
@@ -454,14 +454,20 @@ export function WardrowbeDashboard({
                         {outfit.occasion} · {outfit.status} · Worn {outfit.wearCount}×
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() => void handleWearOutfitToday(outfit.id, title)}
-                      className="rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-50"
-                    >
-                      Wear Today
-                    </button>
+                    {outfit.scheduledFor === null ? (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => void handleWearOutfitToday(outfit.id, title)}
+                        className="rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-50"
+                      >
+                        Wear Today
+                      </button>
+                    ) : (
+                      <span className="rounded-lg wb-surface-alt px-2.5 py-1 text-[11px] wb-muted">
+                        Worn {outfit.scheduledFor}
+                      </span>
+                    )}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {outfit.items.map((it) => (

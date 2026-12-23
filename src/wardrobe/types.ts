@@ -41,6 +41,7 @@ export interface WardrobeOutfit {
   readonly status: string;
   readonly source: string;
   readonly scheduledFor: string | null;
+  readonly clonedFromOutfitId: string | null;
   readonly season: string | null;
   readonly formality: string | null;
   readonly notes: string | null;

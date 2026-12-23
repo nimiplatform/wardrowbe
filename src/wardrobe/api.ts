@@ -81,6 +81,7 @@ function normalizeOutfit(raw: Record<string, unknown>): WardrobeOutfit {
     status: str(raw.status, 'pending'),
     source: str(raw.source, 'manual'),
     scheduledFor: nullableStr(raw.scheduled_for),
+    clonedFromOutfitId: nullableStr(raw.cloned_from_outfit_id),
     season: nullableStr(raw.season),
     formality: nullableStr(raw.formality),
     notes: nullableStr(raw.notes),
