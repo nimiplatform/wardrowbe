@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 > **Nimi App Adaptation**: Adapted for Nimi (`managed-web` + `web`, local-first wardrobe workspace with on-demand Nimi Runtime AI Stylist) from upstream [`Anyesh/wardrowbe`](https://github.com/Anyesh/wardrowbe) (MIT) at baseline commit `dd2712d5a8f1e43b09e9d754d82381e7bb3b5e71`. See [NIMI_APP.md](NIMI_APP.md) for the Nimi user guide.
 
 <p align="center">
@@ -549,6 +555,8 @@ docker stats
 ```
 
 </details>
+
+For the Nimi edition, [report issues to Nimi](https://github.com/nimiplatform/nimi/issues). The following channels are for the original project.
 
 Still stuck? Check the [issues](https://github.com/Anyesh/wardrowbe/issues) and [discussions](https://github.com/Anyesh/wardrowbe/discussions), or open a new issue with the output of `docker compose ps`, the relevant logs, your `.env` with secrets redacted, and the steps to reproduce.
 

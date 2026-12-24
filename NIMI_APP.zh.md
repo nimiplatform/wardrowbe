@@ -21,4 +21,4 @@
 ## 限制与帮助
 
 - 伴侣代理默认阻止破坏性 `DELETE` 操作，请在 Wardrowbe Web 端执行永久删除。
-- 基于 [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe)（MIT 许可）适配。反馈请前往 [nimiplatform/wardrowbe](https://github.com/nimiplatform/wardrowbe/issues)。
+- 基于 [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe)（MIT 许可）适配。反馈请前往 [Nimi 问题反馈](https://github.com/nimiplatform/nimi/issues)。

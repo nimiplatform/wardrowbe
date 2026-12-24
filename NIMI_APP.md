@@ -27,4 +27,4 @@ Connect directly to your real self-hosted **Wardrowbe** FastAPI server over its 
 ## Limits and help
 
 - Destructive deletions (`DELETE`) are blocked by the companion proxy by default; delete garments or outfits permanently in your Wardrowbe web UI.
-- Adapted under the MIT License from [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe). Report Nimi companion issues at [nimiplatform/wardrowbe](https://github.com/nimiplatform/wardrowbe/issues).
+- Adapted under the MIT License from [Anyesh/wardrowbe](https://github.com/Anyesh/wardrowbe). Report Nimi companion issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
